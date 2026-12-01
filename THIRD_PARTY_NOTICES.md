@@ -1,28 +1,24 @@
 # Third-party notices
 
-The root MIT licence applies to Coxeter-MFV's own source. It does not relicense third-party software, models or data. Distribute the applicable notices and source with application releases.
+The MIT License of this repository covers the source of Coxeter-MFV. It does not cover third-party software, models or data.
 
-## Browser distribution
+## Web application
 
-`app/coxeter_mfv.html` embeds glpk.js 5.0.0 and GNU GLPK. The combined browser distribution is provided under GPL-3.0, while Coxeter-MFV's own source remains available under MIT. The full GPL text is in [`LICENSES/GPL-3.0.txt`](LICENSES/GPL-3.0.txt) and is embedded in new standalone builds.
+`app/coxeter_mfv.html` includes glpk.js 5.0.0 and GNU GLPK, so the file is distributed under GPL-3.0, while the source of Coxeter-MFV remains under the MIT License. The GPL text is in [`LICENSES/GPL-3.0.txt`](LICENSES/GPL-3.0.txt) and is also embedded in the HTML file.
 
-The vendored factory patch and file provenance are documented in [`assets/vendor/PROVENANCE.md`](assets/vendor/PROVENANCE.md). Matching glpk.js and GLPK source archives, exact revisions, checksums and build instructions are preserved in [`assets/vendor/source`](assets/vendor/source/README.md). The wrapper and standalone build scripts are part of this repository's source.
+[`assets/vendor/PROVENANCE.md`](assets/vendor/PROVENANCE.md) documents the patch to the glpk.js factory and the origin of each vendored file. [`assets/vendor/source`](assets/vendor/source/README.md) holds the matching source archives of glpk.js and GLPK with their revisions, checksums and build instructions. The wrapper and the standalone build scripts are part of the source in this repository.
 
-The npm dependency graph, including pako's MIT/Zlib terms where applicable, is recorded in `package-lock.json`. Installing the npm packages is a build/test step; their presence in that graph does not mean that every package is embedded in the browser artifact. The embedded solver uses the direct glpk.js factory and WASM, rather than the npm worker loader.
+`package-lock.json` records the npm dependency graph, including the MIT and Zlib terms of pako. The npm packages are installed for building and testing, and the HTML file embeds only the glpk.js factory and its WebAssembly file.
 
-## Windows distribution
+## Windows application
 
-The native application includes the HiGHS solver. Its MIT licence is preserved in [`LICENSES/HiGHS-MIT.txt`](LICENSES/HiGHS-MIT.txt). The locked Rust dependency graph is in `rust/Cargo.lock`. Dependency licence texts and upstream references are collected in [`app/THIRD_PARTY_LICENSES.txt`](app/THIRD_PARTY_LICENSES.txt), including build and target-specific dependencies in that graph.
+The Windows application includes HiGHS, whose MIT License is in [`LICENSES/HiGHS-MIT.txt`](LICENSES/HiGHS-MIT.txt). `rust/Cargo.lock` records the Rust dependency graph. [`app/THIRD_PARTY_LICENSES.txt`](app/THIRD_PARTY_LICENSES.txt) holds the license texts and sources of these dependencies, including those used only for building or for other platforms, and [`LICENSES/native`](LICENSES/native) holds the license files collected from upstream. `python tools/native-licenses.py` regenerates these notices after a change to the lockfile. Distribute them with the executable whenever it is distributed apart from this repository.
 
-Regenerate native notices with `python tools/native-licenses.py` after changing the lockfile, and review any missing upstream licence text. Include the resulting notices when distributing the executable independently of the repository.
+Gurobi and CPLEX are optional and are loaded from the user's own installation. This repository distributes neither their software nor their licenses, and the license and size limits of the installed solver apply.
 
-Gurobi and CPLEX are optional integrations loaded from a user's own installation. Their software and licences are not distributed by this project. The installed solver's licence and size limits apply.
+## Models and data
 
-## Models, maps and data
-
-Dataset provenance, modifications and known terms are documented in [`data/README.md`](data/README.md) and each example README. An article citation is attribution, not a substitute for redistribution permission. Entries whose source terms remain unverified must be resolved before a public publication release.
-
-The Zuñiga MATLAB source models are not redistributed. They are obtained from the authors' pinned repository revision and checked against recorded SHA-256 values. An article's open-access licence should not be assumed to cover separately hosted model files.
+[`data/README.md`](data/README.md) and the README of each example give the source, changes and known terms of each dataset. A citation gives attribution but does not grant the right to redistribute a model. The MATLAB models of Zuñiga et al. (2020) are not redistributed. The applications download them from a fixed revision of the repository of the authors and check their SHA-256 checksums.
 
 ## Upstream sources
 

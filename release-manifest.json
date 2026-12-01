@@ -4,11 +4,11 @@
   "status": "pre-publication",
   "sourcePromotion": {
     "repository": "EscherMultiCellMultiCompartment",
-    "commit": "bd2ffb52e8be65e17a195a0f8a86d2db89f780e9",
+    "commit": "87a4606285bd4ba130f588afec32979e7b6ffa7c",
     "scope": "Application source, tests, assets and model inputs; official packaging and documentation maintained here"
   },
   "source": {
-    "sha256": "5ebc2a8ff0b51f38c783041c32ac17969c5d8b3d4fd2a4e28133bf510bca6cf8",
+    "sha256": "31bc06dc61f8482530004385306eef959ff2e33882a831db2f338308c6228bbc",
     "files": 556,
     "normalization": "UTF-8 text line endings normalized to LF; paths sorted; NUL-separated path and content"
   },

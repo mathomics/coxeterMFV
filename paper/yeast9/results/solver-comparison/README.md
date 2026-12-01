@@ -1,32 +1,31 @@
-# Yeast9 solver comparison figure
+# Yeast9 solver comparison
 
-The four panels are FBA, pFBA, CycleFreeFlux, and ordinary FVA with pFBA point values. The Coxeter map panels use the light theme and show the same part of the map, the mitochondrion and the cytoplasm beside it, where the solutions differ. Each names five reactions with their flux in that solution: the second aconitase step (r_0280), mitochondrial NAD-dependent isocitrate dehydrogenase (r_0658), cytosolic NADP-dependent isocitrate dehydrogenase (r_0659), and the external (r_0770) and internal (r_0773) NADH dehydrogenases of the inner mitochondrial membrane, which oxidize cytosolic and matrix NADH. The map's own compartment tags, which the crop would cut, are hidden, and the figure names the two compartments itself. pFVA is omitted from the figure. Methods, statistics and interpretation belong in the caption, which is in the manuscript.
-
-All figure text uses Arial.
+Figure 2 of the article compares FBA, pFBA and CycleFreeFlux on the Yeast9 map and shows FVA ranges with pFBA fluxes. The three map panels use the light theme and show the same region, the mitochondrion and the adjacent cytoplasm, where the solutions differ. Each panel labels five reactions with their flux, the second aconitase step (r_0280), mitochondrial NAD-dependent isocitrate dehydrogenase (r_0658), cytosolic NADP-dependent isocitrate dehydrogenase (r_0659), and the external (r_0770) and internal (r_0773) NADH dehydrogenases of the inner mitochondrial membrane. The figure hides the compartment labels of the map, which the crop would cut, and names the two compartments itself. All figure text uses Arial.
 
 ## Files
 
-- The four-panel composition is the manuscript's Figure 2 and lives with the other manuscript figures in `paper/figures/out/` as `Figure2.svg`, `Figure2.html` and `Figure2.png` (the image in the manuscript), written by `../../compose_solver_figure.py`.
-- `map_fba.svg`, `map_pfba.svg` and `map_cyclefree.svg`: the individual map panels, whole.
-- `intervals_selected.svg` and `intervals_selected.png`: the FVA intervals and pFBA points.
-- `figure_map.json`: the figure's 128-reaction drawing, readable by Coxeter.
-- `comparison.json` and `fluxes_and_ranges.csv`: all mapped fluxes, ordinary FVA ranges, settings and source hashes.
-- `tca_diagnostic.json`: the TCA alternatives, bounds, stoichiometry and fluxes used to investigate the apparent gap.
-- `amino_acid_diagnostic.json`: exchange bounds and tRNA charging for all 20 standard amino acids in all three solutions, plus the active model boundary reactions.
-- `cobrapy_fva.csv` and `cobrapy_validation.json`: the independent ordinary-FVA reference, from COBRApy 0.29.0 with GLPK.
+The composed figure is `paper/figures/out/Figure2.svg`, with `Figure2.html` and `Figure2.png`, written by `paper/yeast9/compose_solver_figure.py`. This folder holds the files below.
 
-The earlier pFVA analysis files are retained as analysis records and are not used in this figure.
+| File | Contents |
+| --- | --- |
+| `map_fba.svg`, `map_pfba.svg`, `map_cyclefree.svg` | The whole map panels |
+| `intervals_selected.svg`, `intervals_selected.png` | FVA ranges and pFBA fluxes of panel D |
+| `figure_map.json` | The 128-reaction map of the figure, which Coxeter-MFV opens |
+| `comparison.json`, `fluxes_and_ranges.csv` | All mapped fluxes, FVA ranges, settings and source hashes |
+| `tca_diagnostic.json` | Alternatives in the TCA cycle, with their bounds, stoichiometry and fluxes |
+| `amino_acid_diagnostic.json` | Exchange bounds and tRNA charging of the 20 standard amino acids in the three solutions, and the active boundary reactions of the model |
+| `cobrapy_fva.csv`, `cobrapy_validation.json` | The FVA reference from COBRApy 0.29.0 with GLPK, and its comparison with Coxeter-MFV |
 
-## Drawing
+## Map
 
-The figure drawing adds three reactions to the older 115-reaction manuscript map, all already present in the complete model: direct citrate hydroxymutase (r_4262) and mitochondrial NADP-dependent isocitrate dehydrogenase (r_2131), taken from the repository's current curated map, and cytosolic NADP-dependent isocitrate dehydrogenase (r_0659), which FBA and CycleFreeFlux use instead of the mitochondrial NAD-dependent enzyme. The source model and its bounds were not changed. r_4262 and r_2131 are drawn because pFBA converts citrate to isocitrate through r_4262 while the two-step aconitase route r_0302/r_0280 is inactive. FBA can additionally route TCA-related flux through cytosolic reactions and mitochondrial transporters, so a mitochondrial ring need not carry uniform flux.
+The figure map adds 13 model reactions to the 115-reaction map in `paper/yeast9/models`, and the model and its bounds are unchanged. Direct citrate hydroxymutase (r_4262) and mitochondrial NADP-dependent isocitrate dehydrogenase (r_2131) keep their geometry from the curated map `models/maps/yeast9-9-1-1.json`. They are drawn because pFBA converts citrate to isocitrate through r_4262, while the two aconitase steps r_0302 and r_0280 carry no flux. Cytosolic NADP-dependent isocitrate dehydrogenase (r_0659) is drawn because FBA and CycleFreeFlux use it instead of the mitochondrial NAD-dependent enzyme. FBA can also route flux of the TCA cycle through cytosolic reactions and mitochondrial transport reactions, so the steps of the mitochondrial cycle need not carry the same flux.
 
-Ten additional model reactions complete representative active amino acid alternatives in the drawing: r_0471, r_0476, r_0468, r_0473, r_1887, r_0957, r_0029, r_0699, r_1596 and r_0663. Their geometry, and that of r_0659, is generated by `figure_amino_acids.mjs` from the original model stoichiometry. Original map geometry is retained.
+Ten further reactions complete active routes of amino acid synthesis, r_0471, r_0476, r_0468, r_0473, r_1887, r_0957, r_0029, r_0699, r_1596 and r_0663. `figure_amino_acids.mjs` draws them and r_0659 from the model stoichiometry, and the geometry of the starting map is kept.
 
 ## Panel D reaction labels
 
 | Label | Model reaction |
-|---|---|
+| --- | --- |
 | Glucose exchange | r_1714 |
 | PYK [c] | r_0962 |
 | ADH [c] | r_2115 |
@@ -48,46 +47,44 @@ Ten additional model reactions complete representative active amino acid alterna
 | Ile transaminase [c] | r_0663 |
 | Leu transaminase [c] | r_0699 |
 
-## Amino acid diagnosis
+## Amino acid synthesis
 
-All 20 standard amino acid exchanges have lower bound 0 and upper bound 1000. Their stoichiometric coefficient is −1, so uptake would require a negative flux and is blocked. None imports in any of the three solutions; glycine is secreted at about 0.006609 mmol gDW⁻¹ h⁻¹. Glucose is the only active organic input. All 20 cytosolic aminoacyl-tRNA charging fluxes are positive, consistent with synthesis to support protein production.
+All 20 standard amino acid exchange reactions have a lower bound of 0 and an upper bound of 1000. Their coefficient is −1, so uptake would need a negative flux and is blocked. No amino acid is taken up in any of the three solutions, and glycine is secreted at about 0.006609 mmol gDW⁻¹ h⁻¹. Glucose is the only organic input that carries flux. All 20 cytosolic aminoacyl-tRNA charging fluxes are positive, as protein synthesis requires.
 
-Some apparently inactive pathways were active but much smaller than respiratory fluxes. Others were inactive alternatives to the route actually used. In pFBA, representative synthesis fluxes are:
+Some pathways that look inactive carry fluxes much smaller than the respiratory fluxes, and others are inactive alternatives to the route in use. The pFBA solution has the synthesis fluxes below.
 
 | Route | Model reactions | Flux magnitude (mmol gDW⁻¹ h⁻¹) |
-|---|---|---:|
+| --- | --- | ---: |
 | Glutamate synthesis | r_0471 | 0.448583 |
 | Glutamine synthesis | r_0476 | 0.084746 |
 | Proline synthesis | r_0468, r_0473, r_1887, r_0957 | 0.014584 |
-| Cytosolic leucine terminal steps | r_0029, r_0699 | 0.029401 |
-| Isoleucine precursor export and cytosolic transamination | r_1596, r_0663 | 0.021531 |
+| Cytosolic terminal steps of leucine synthesis | r_0029, r_0699 | 0.029401 |
+| Export of the isoleucine precursor and cytosolic transamination | r_1596, r_0663 | 0.021531 |
 
-The existing mitochondrial terminal transaminases r_0664 and r_0700 are inactive here, while the cytosolic alternatives synthesize isoleucine and leucine. The mapped mitochondrial proline oxidase r_0940 and P5C dehydrogenase r_0012 are degradative, so their inactivity does not indicate a failure to synthesize proline. Peroxisomal fatty acid oxidation is also inactive in this glucose condition. No pathway was activated by imposing an arbitrary lower bound.
+The mitochondrial terminal transaminases r_0664 and r_0700 carry no flux here, and the cytosolic alternatives synthesize isoleucine and leucine. The mapped mitochondrial proline oxidase r_0940 and P5C dehydrogenase r_0012 degrade proline, so their lack of flux does not mean that proline is not synthesized. Peroxisomal fatty acid oxidation also carries no flux on glucose. No pathway was forced to carry flux with an arbitrary lower bound.
 
-## TCA diagnosis
+## TCA cycle
 
-The stoichiometric sum of r_0302 and r_0280 is exactly r_4262: the cis-aconitate and water terms cancel. Minimizing the sum of absolute flux favors the one-step representation over the equivalent two-step representation when its bounds allow the same conversion. Here it is well below its upper bound.
+The sum of r_0302 and r_0280 equals r_4262, because the cis-aconitate and water terms cancel. Minimizing the sum of absolute fluxes therefore favors the single reaction over the two equivalent steps when its bounds allow the same conversion, and here r_4262 stays well below its upper bound.
 
 | Reaction | FBA | pFBA | CycleFreeFlux |
-|---|---:|---:|---:|
+| --- | ---: | ---: | ---: |
 | r_0302, citrate to cis-aconitate | -1000 | 0 | 0 |
 | r_0280, cis-aconitate to isocitrate | -1000 | 0 | 0 |
 | r_4262, direct citrate to isocitrate | 0.772134 | 0.633850 | 0.078078 |
 | r_0658, mitochondrial NAD-dependent IDH | 0 | 0.555773 | 0 |
 | r_2131, mitochondrial NADP-dependent IDH | 0.078078 | 0.078078 | 0.078078 |
 
-The older manuscript caption already documented the omitted direct aconitase reaction. The current curated map in `models/maps/yeast9-9-1-1.json` includes both additions, so its existing reaction geometry is reused here. This composition is Figure 2 of the manuscript, with its caption rewritten in the manuscript's style.
-
 ## Validation and reproduction
 
-Coxeter and COBRApy ordinary-FVA endpoints differ by at most 7.7 × 10⁻⁵ mmol gDW⁻¹ h⁻¹ across 256 endpoints in this run. The validation JSON records the individual errors. Tiny residual values near zero should not receive a biological interpretation. Activity counts in the data use |flux| > 10⁻⁶, giving 74, 71 and 70 mapped active reactions for FBA, pFBA and CycleFreeFlux.
+Across the 256 FVA endpoints, Coxeter-MFV and COBRApy differ by at most 7.7 × 10⁻⁵ mmol gDW⁻¹ h⁻¹, and `cobrapy_validation.json` records each difference. Fluxes very close to zero are numerical residuals and have no biological meaning. FBA, pFBA and CycleFreeFlux have 74, 71 and 70 active mapped reactions, counting a reaction as active when its absolute flux exceeds 10⁻⁶.
 
 From the repository root:
 
-```text
+```bash
 node paper/yeast9/solver_comparison.mjs
 python paper/yeast9/verify_solver_comparison.py
 python paper/yeast9/compose_solver_figure.py
 ```
 
-The JavaScript analysis reuses existing FVA ranges only when the complete model hash, objective fraction and solver identity match. Remove `comparison.json` before running to recompute every FVA endpoint. The model, original manuscript drawing and current curated drawing hashes are recorded in the output. No application dependency was added.
+The JavaScript analysis reuses earlier FVA ranges only when the model hash, objective fraction and solver match. Delete `comparison.json` before running to recompute every FVA endpoint. The output records the hashes of the model, the starting map and the curated map.

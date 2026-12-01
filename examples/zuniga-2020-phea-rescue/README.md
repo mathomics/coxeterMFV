@@ -1,33 +1,30 @@
-# *Synechococcus elongatus* and *Escherichia coli* ΔpheA
+# *Synechococcus elongatus* and *Escherichia coli* Δ*pheA*
 
-<img src="figure/coxeter-zuniga-figura.png" alt="Phenylalanine rescue of E. coli ΔpheA by S. elongatus" width="100%">
+An *E. coli* mutant that cannot synthesize phenylalanine grows in coculture with *S. elongatus* PCC 7942 cscB⁺, which supplies the phenylalanine.
 
-A phototroph feeds a heterotroph. An *E. coli* mutant that cannot make phenylalanine grows in coculture with a sucrose-secreting strain of *S. elongatus* that supplies it.
-
-Coxeter-MFV solves the authors' original models and reproduces their predictions within an absolute tolerance of 10⁻⁸. The ΔpheA monoculture does not grow, while in coculture *E. coli* grows at 0.077574 h⁻¹ and *S. elongatus* at 0.034848 h⁻¹, with phenylalanine moving from *S. elongatus* to *E. coli* at 0.014372 mmol gDW⁻¹ h⁻¹.
+Coxeter-MFV solves the original models of the authors and reproduces their predictions within an absolute tolerance of 10⁻⁸. The Δ*pheA* mutant does not grow alone. In coculture, *E. coli* grows at 0.077574 h⁻¹ and *S. elongatus* at 0.034848 h⁻¹, and phenylalanine passes from *S. elongatus* to *E. coli* at 0.014372 mmol gDW⁻¹ h⁻¹. As a reference, wild-type *E. coli* grows alone at 0.087972 h⁻¹. The monoculture and coculture scenarios keep the different media of the original files, with glucose uptake bounds of 1 and 0.1 mmol gDW⁻¹ h⁻¹.
 
 ## Files
 
 | File | Contents |
 | --- | --- |
-| `manifest.json` | The community, the pinned source files and their checksums |
+| `manifest.json` | The community, the source files and their checksums |
 | `map.json` | The map of the community |
-| `results.json` | The solutions reproduced by Coxeter-MFV |
-| `figure` | The figure above as PNG and editable SVG |
+| `results.json` | The solutions computed by Coxeter-MFV |
 
 ## Source models
 
-The authors' models are not redistributed here. The applications download the two MATLAB files from the authors' repository at a pinned revision and check their SHA-256 checksums before use.
+The models of the authors are not redistributed here. The applications download the two MATLAB files from the repository of the authors at a fixed revision and check their SHA-256 checksums before use.
 
-- Repository https://github.com/CZLaboratory/SyntheticMicrobialCommunities
-- Revision `5c53e44d56118e9ce2f197aa6c2a5ee25d63ee75`
-- Files `M-models.mat` and `CM-modelsKO.mat`
-- Numerical reference Supplementary Data 9 of the article, row pheA/b2599
+| Item | Value |
+| --- | --- |
+| Repository | https://github.com/CZLaboratory/SyntheticMicrobialCommunities |
+| Revision | `5c53e44d56118e9ce2f197aa6c2a5ee25d63ee75` |
+| Files | `M-models.mat` and `CM-modelsKO.mat` |
+| Numerical reference | Supplementary Data 9 of the article, row pheA/b2599 |
 
 ## Reference
 
-Zuñiga C, Li T, Guarnieri MT, Jenkins JP, Li CT, Bingol K, Kim YM, Betenbaugh MJ, Zengler K (2020). Synthetic microbial communities of heterotrophs and phototrophs facilitate sustainable growth. *Nature Communications* 11, 3803. https://doi.org/10.1038/s41467-020-17612-8
+Zuñiga,C., Li,T., Guarnieri,M.T., Jenkins,J.P., Li,C.T., Bingol,K., Kim,Y.M., Betenbaugh,M.J. and Zengler,K. (2020) Synthetic microbial communities of heterotrophs and phototrophs facilitate sustainable growth. Nat. Commun., 11, 3803. https://doi.org/10.1038/s41467-020-17612-8
 
-The article and its supplementary data are published under CC BY 4.0. The figure was drawn with Coxeter-MFV from the reproduced solutions.
-
-No licence is inferred for the MATLAB models hosted separately in the authors' repository. Those files are downloaded by the user and are not included in this distribution. Their pinned identifiers and checksums are retained in `manifest.json`.
+[`data/README.md`](../../data/README.md) gives the terms of the article and the source models.
